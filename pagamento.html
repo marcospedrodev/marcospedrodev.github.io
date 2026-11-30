@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+
+  <title>Pagamento por etapas | Marcos Pedro</title>
+  <meta name="description" content="Conheça o funcionamento do pagamento por etapas dos serviços de Marcos Pedro. Pague conforme o desenvolvimento do seu projeto avança.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111f'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='800' text-anchor='middle' fill='%2366daff'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pagamento.css">
+</head>
+
+<body>
+
+<a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">Marcos<span>.</span></a>
+
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="pagamento.html" class="ativo" aria-current="page">Pagamento por etapas</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ABERTURA E SIMULADOR -->
+  <section class="pag-hero">
+
+    <div>
+      <h1>Pagas por etapas, acompanhas cada avanço.</h1>
+
+      <p class="lead">
+        Não precisas de pagar o valor total do projeto antes de começar.
+        O pagamento é dividido em etapas, para que acompanhes o trabalho
+        e saibas exatamente quanto tens de pagar em cada fase.
+      </p>
+
+      <p class="lead-2">
+        Escolhe um serviço no simulador e consulta os valores de cada pagamento.
+      </p>
+
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://wa.me/244953532283?text=Ol%C3%A1%20Marcos%2C%20quero%20saber%20mais%20sobre%20os%20pagamentos%20por%20etapas." target="_blank" rel="noopener noreferrer">Pedir orçamento</a>
+        <a class="btn btn-ghost" href="index.html#servicos">Ver todos os serviços</a>
+      </div>
+    </div>
+
+    <!-- SIMULADOR -->
+    <div class="sim" id="simulador">
+
+      <h2>Simula o teu pagamento</h2>
+
+      <label for="seletor">Escolhe o serviço:</label>
+      <select id="seletor"></select>
+
+      <noscript>
+        <p class="sim-nota">
+          Ativa o JavaScript para utilizar o simulador.
+          Podes consultar os valores na tabela abaixo.
+        </p>
+      </noscript>
+
+      <div class="sim-total">
+        <span id="rotulo-total">Valor a partir de</span>
+        <strong id="total"></strong>
+      </div>
+
+      <div class="barra" id="barra" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <ol class="fases" id="fases" aria-live="polite"></ol>
+
+      <p class="sim-nota" id="nota"></p>
+
+      <a class="btn btn-primary" id="pedir" href="https://wa.me/244953532283" target="_blank" rel="noopener noreferrer">
+        Pedir orçamento deste serviço
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- COMO FUNCIONA -->
+  <section class="section" id="como-funciona">
+
+    <div class="section-header">
+      <h2>Como funciona o pagamento, passo a passo</h2>
+      <p>
+        Desde o primeiro contacto até à entrega final,
+        sabes o que acontece e quanto pagas em cada fase.
+      </p>
+    </div>
+
+    <ol class="linha-tempo">
+
+      <li>
+        <span class="no">1</span>
+        <h3>Primeiro contacto e orçamento <span class="parte">Gratuito</span></h3>
+        <p>
+          Entras em contacto pelo WhatsApp e explicas o que precisas.
+          Analiso o teu pedido e envio um orçamento com o preço total,
+          os serviços incluídos, os prazos e a divisão dos pagamentos.
+        </p>
+      </li>
+
+      <li>
+        <span class="no">2</span>
+        <h3>Confirmação e início do trabalho <span class="parte">30% ou 50%</span></h3>
+        <p>
+          Depois de aceitares o orçamento, pagas a primeira parcela.
+          Com a confirmação do pagamento, começo a desenvolver
+          o teu projeto de acordo com o que foi combinado.
+        </p>
+      </li>
+
+      <li>
+        <span class="no">3</span>
+        <h3>Apresentação e aprovação <span class="parte">40%</span></h3>
+        <p>
+          Nos projetos de três etapas, apresento uma versão funcional
+          para poderes ver, testar e avaliar.
+          Depois da aprovação, pagas a segunda parcela.
+          Estão incluídas duas rondas de revisões dentro dos requisitos
+          inicialmente acordados.
+        </p>
+      </li>
+
+      <li>
+        <span class="no">4</span>
+        <h3>Pagamento final e entrega <span class="parte">30% ou 50%</span></h3>
+        <p>
+          Com o projeto concluído e os testes finais realizados,
+          pagas a última parcela. Depois, recebes o trabalho final,
+          os ficheiros, os acessos aplicáveis e uma explicação
+          sobre a sua utilização.
+        </p>
+      </li>
+
+    </ol>
+
+    <div class="nota-pequenos">
+      <h3>Existem dois modelos de pagamento</h3>
+
+      <p>
+        <strong>Projetos acima de 30.000 Kz:</strong>
+        30% no início, 40% depois da apresentação e aprovação
+        da versão funcional e 30% antes da entrega final.
+      </p>
+
+      <p>
+        <strong>Serviços até 30.000 Kz:</strong>
+        50% no início e 50% depois da conclusão,
+        antes da entrega final.
+      </p>
+
+      <p>
+        <strong>Manutenção:</strong>
+        o pagamento é feito no início de cada período contratado.
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- TODOS OS SERVIÇOS -->
+  <section class="section" id="tabela">
+
+    <div class="section-header">
+      <h2>Todos os serviços, etapa a etapa</h2>
+      <p>
+        Consulta os preços mínimos e vê exatamente quanto pagas
+        em cada fase do serviço.
+      </p>
+    </div>
+
+    <div class="tabela-wrap">
+      <table id="tabela-servicos">
+
+        <thead>
+          <tr>
+            <th scope="col">Serviço</th>
+            <th scope="col">Preço mínimo</th>
+            <th scope="col">Divisão do pagamento</th>
+            <th scope="col">O que pagas em cada etapa</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr data-nome="Página única" data-total="80000" data-etapas="30,40,30">
+            <th scope="row">Página única</th>
+            <td class="valor">80.000 Kz</td>
+            <td>30% + 40% + 30%</td>
+            <td>
+              1. Início: 24.000 Kz.<br>
+              2. Aprovação: 32.000 Kz.<br>
+              3. Entrega: 24.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Site com 4 a 5 páginas" data-total="150000" data-etapas="30,40,30">
+            <th scope="row">Site com 4 a 5 páginas</th>
+            <td class="valor">150.000 Kz</td>
+            <td>30% + 40% + 30%</td>
+            <td>
+              1. Início: 45.000 Kz.<br>
+              2. Aprovação: 60.000 Kz.<br>
+              3. Entrega: 45.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Lojas online" data-total="220000" data-etapas="30,40,30">
+            <th scope="row">Lojas online</th>
+            <td class="valor">220.000 Kz</td>
+            <td>30% + 40% + 30%</td>
+            <td>
+              1. Início: 66.000 Kz.<br>
+              2. Aprovação: 88.000 Kz.<br>
+              3. Entrega: 66.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Loja com pagamento online" data-total="350000" data-etapas="30,40,30">
+            <th scope="row">Loja com pagamento online</th>
+            <td class="valor">350.000 Kz</td>
+            <td>30% + 40% + 30%</td>
+            <td>
+              1. Início: 105.000 Kz.<br>
+              2. Aprovação: 140.000 Kz.<br>
+              3. Entrega: 105.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Gestão de stock e vendas" data-total="300000" data-etapas="30,40,30">
+            <th scope="row">Gestão de stock e vendas</th>
+            <td class="valor">300.000 Kz</td>
+            <td>30% + 40% + 30%</td>
+            <td>
+              1. Início: 90.000 Kz.<br>
+              2. Aprovação: 120.000 Kz.<br>
+              3. Entrega: 90.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Loja completa com painel de admin" data-total="450000" data-etapas="30,40,30">
+            <th scope="row">Loja completa com painel de administração</th>
+            <td class="valor">450.000 Kz</td>
+            <td>30% + 40% + 30%</td>
+            <td>
+              1. Início: 135.000 Kz.<br>
+              2. Aprovação: 180.000 Kz.<br>
+              3. Entrega: 135.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="APIs e integrações" data-total="100000" data-etapas="30,40,30">
+            <th scope="row">APIs e integrações</th>
+            <td class="valor">100.000 Kz</td>
+            <td>30% + 40% + 30%</td>
+            <td>
+              1. Início: 30.000 Kz.<br>
+              2. Aprovação: 40.000 Kz.<br>
+              3. Entrega: 30.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Automação e organização" data-total="30000" data-etapas="50,50">
+            <th scope="row">Automação e organização</th>
+            <td class="valor">30.000 Kz</td>
+            <td>50% + 50%</td>
+            <td>
+              1. Início: 15.000 Kz.<br>
+              2. Conclusão e entrega: 15.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Aplicações para aprendizagem" data-total="80000" data-etapas="30,40,30">
+            <th scope="row">Aplicações para aprendizagem</th>
+            <td class="valor">80.000 Kz</td>
+            <td>30% + 40% + 30%</td>
+            <td>
+              1. Início: 24.000 Kz.<br>
+              2. Aprovação: 32.000 Kz.<br>
+              3. Entrega: 24.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Textos e traduções com IA" data-total="5000" data-etapas="50,50">
+            <th scope="row">Textos e traduções com IA</th>
+            <td class="valor">5.000 Kz</td>
+            <td>50% + 50%</td>
+            <td>
+              1. Início: 2.500 Kz.<br>
+              2. Conclusão e entrega: 2.500 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Documentos e conteúdos" data-total="8000" data-etapas="50,50">
+            <th scope="row">Documentos e conteúdos</th>
+            <td class="valor">8.000 Kz</td>
+            <td>50% + 50%</td>
+            <td>
+              1. Início: 4.000 Kz.<br>
+              2. Conclusão e entrega: 4.000 Kz.
+            </td>
+          </tr>
+
+          <tr data-nome="Manutenção" data-periodico="Sites|40.000 a 60.000 Kz por ano;Sistemas|15.000 a 40.000 Kz por mês">
+            <th scope="row">Manutenção</th>
+            <td class="valor">
+              Sites: 40.000 a 60.000 Kz por ano.<br>
+              Sistemas: 15.000 a 40.000 Kz por mês.
+            </td>
+            <td>Pagamento periódico</td>
+            <td>
+              Sites: pagamento no início de cada ano contratado.<br>
+              Sistemas: pagamento no início de cada mês contratado.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <p class="nota-pequenos">
+      <strong>Nota importante:</strong>
+      os preços apresentados são valores mínimos de referência.
+      O preço final depende das necessidades e funcionalidades
+      do projeto. O orçamento será enviado por escrito e aprovado
+      antes do início do trabalho.
+    </p>
+
+  </section>
+
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section class="section faq" id="duvidas">
+
+    <div class="section-header">
+      <h2>Perguntas frequentes</h2>
+      <p>Algumas respostas importantes antes de contratar um serviço.</p>
+    </div>
+
+    <details>
+      <summary>Tenho de pagar tudo antes de começar?</summary>
+      <p>
+        Não. Nos projetos acima de 30.000 Kz, pagas apenas 30%
+        para começar. Nos serviços até 30.000 Kz, pagas 50%.
+        O restante é pago conforme o trabalho avança.
+      </p>
+    </details>
+
+    <details>
+      <summary>Quando pago a segunda parcela?</summary>
+      <p>
+        Nos projetos de três etapas, pagas a segunda parcela
+        depois de receberes, testares e aprovares a versão
+        funcional apresentada.
+      </p>
+    </details>
+
+    <details>
+      <summary>Quando recebo o projeto completo?</summary>
+      <p>
+        Depois da conclusão dos testes finais e da confirmação
+        do pagamento da última parcela, recebes o projeto,
+        os ficheiros e os acessos aplicáveis.
+      </p>
+    </details>
+
+    <details>
+      <summary>O valor apresentado é o preço final?</summary>
+      <p>
+        Não necessariamente. Os preços são valores mínimos.
+        Depois de analisarmos o que precisas, envio um orçamento
+        com o preço final e as etapas de pagamento.
+      </p>
+    </details>
+
+    <details>
+      <summary>Posso pedir alterações ao projeto?</summary>
+      <p>
+        Sim. Cada serviço inclui duas rondas de revisões
+        dentro do que foi inicialmente acordado.
+        Alterações que acrescentem novas funcionalidades
+        ou modifiquem significativamente o projeto podem
+        exigir um orçamento adicional.
+      </p>
+    </details>
+
+    <details>
+      <summary>O domínio e a hospedagem estão incluídos?</summary>
+      <p>
+        Não estão incluídos nos preços apresentados.
+        São custos separados, mas posso ajudar-te a escolher,
+        contratar e configurar esses serviços.
+      </p>
+    </details>
+
+    <details>
+      <summary>Quais são as formas de pagamento?</summary>
+      <p>
+        Podemos combinar a forma mais conveniente pelo WhatsApp,
+        incluindo transferência bancária ou Multicaixa Express.
+      </p>
+    </details>
+
+    <details>
+      <summary>Posso dividir o pagamento em mais etapas?</summary>
+      <p>
+        Nos projetos maiores, especialmente a partir de
+        300.000 Kz, podemos conversar sobre uma divisão
+        diferente, desde que seja acordada antes do início
+        do trabalho.
+      </p>
+    </details>
+
+    <details>
+      <summary>A primeira conversa e o orçamento são pagos?</summary>
+      <p>
+        Não. A conversa inicial e a preparação do orçamento
+        são gratuitas e não obrigam à contratação do serviço.
+      </p>
+    </details>
+
+  </section>
+
+
+  <!-- CONTACTO -->
+  <section id="contacto-pag" class="section contact-section">
+
+    <div class="section-header">
+      <h2>Vamos começar o teu projeto?</h2>
+      <p>
+        Explica-me o que precisas. Vou analisar o teu pedido
+        e enviar um orçamento com os valores e as etapas
+        de pagamento.
+      </p>
+    </div>
+
+    <div class="contact-links">
+      <a class="btn btn-primary" href="https://wa.me/244953532283?text=Ol%C3%A1%20Marcos%2C%20visitei%20a%20p%C3%A1gina%20de%20pagamento%20por%20etapas%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:mp9978348@gmail.com">Enviar e-mail</a>
+      <a class="btn btn-ghost" href="index.html#servicos">Voltar aos serviços</a>
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- RODAPÉ -->
+<footer class="footer">
+  <p>© 2026 Marcos Pedro · Portfólio</p>
+</footer>
+
+
+<!-- SIMULADOR DE PAGAMENTO -->
+<script>
+(function () {
+  "use strict";
+
+  const WHATSAPP = "244953532283";
+  const CORES = ["#66daff", "#2fa6d6", "#1d5f8f"];
+
+  const FASES = {
+    3: [
+      ["Primeira etapa — Entrada", "Pagas 30% para confirmar o orçamento e iniciar o desenvolvimento."],
+      ["Segunda etapa — Aprovação", "Pagas 40% depois de veres, testares e aprovares a versão funcional. Inclui duas rondas de revisões."],
+      ["Terceira etapa — Entrega", "Pagas os últimos 30% antes de receberes o projeto final, os ficheiros e os acessos aplicáveis."]
+    ],
+    2: [
+      ["Primeira etapa — Entrada", "Pagas 50% para confirmar o serviço e permitir o início do trabalho."],
+      ["Segunda etapa — Conclusão e entrega", "Pagas os últimos 50% depois da conclusão do trabalho, antes de receberes a versão final."]
+    ]
+  };
+
+  const linhas = document.querySelectorAll("#tabela-servicos tbody tr");
+  const seletor = document.getElementById("seletor");
+  const totalEl = document.getElementById("total");
+  const rotuloTotal = document.getElementById("rotulo-total");
+  const barraEl = document.getElementById("barra");
+  const segmentos = barraEl.children;
+  const lista = document.getElementById("fases");
+  const nota = document.getElementById("nota");
+  const pedir = document.getElementById("pedir");
+
+  // 220000 -> "220.000 Kz" (mesmo formato do resto do site)
+  const kz = (valor) => Math.round(valor).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " Kz";
+
+  function elemento(tag, classe, texto) {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto !== undefined) el.textContent = texto;
+    return el;
+  }
+
+  function criarFase(cor, nome, percentagem, descricao, valor) {
+    const li = document.createElement("li");
+
+    const marca = elemento("span", "marca");
+    marca.style.background = cor;
+
+    const titulo = elemento("div", "nome", nome);
+    if (percentagem !== null) titulo.appendChild(elemento("small", "", percentagem + "%"));
+
+    const texto = document.createElement("div");
+    texto.append(titulo, elemento("div", "desc", descricao));
+
+    li.append(marca, texto, elemento("div", "valor", valor));
+    return li;
+  }
+
+  // Preencher a lista de serviços a partir da tabela
+  linhas.forEach((tr, i) => {
+    const opcao = elemento("option", "", tr.dataset.nome);
+    opcao.value = i;
+    seletor.appendChild(opcao);
+    if (tr.dataset.nome === "Lojas online") seletor.value = i;
+  });
+
+  function mostrar() {
+    const tr = linhas[Number(seletor.value)];
+    if (!tr) return;
+
+    const nome = tr.dataset.nome;
+    lista.textContent = "";
+
+    if (tr.dataset.periodico) {
+      // Manutenção: pagamento por período
+      barraEl.hidden = true;
+      rotuloTotal.textContent = "Valores por período";
+      totalEl.textContent = "Consultar opções";
+
+      tr.dataset.periodico.split(";").forEach((item, i) => {
+        const [tipo, valor] = item.split("|");
+        lista.appendChild(criarFase(CORES[i], tipo, null, "Pagamento no início de cada período contratado.", valor));
+      });
+
+      nota.textContent = "O valor exato depende do tamanho do site ou sistema e dos serviços de manutenção contratados.";
+    } else {
+      // Restantes serviços: pagamento por etapas
+      const total = Number(tr.dataset.total);
+      const percentagens = tr.dataset.etapas.split(",").map(Number);
+      const fases = FASES[percentagens.length];
+
+      barraEl.hidden = false;
+      rotuloTotal.textContent = "Preço mínimo do serviço";
+      totalEl.textContent = kz(total);
+
+      for (let i = 0; i < segmentos.length; i++) {
+        const usado = i < percentagens.length;
+        segmentos[i].hidden = !usado;
+        if (usado) {
+          segmentos[i].style.flex = percentagens[i] + " 1 0";
+          segmentos[i].style.background = CORES[i];
+        }
+      }
+
+      percentagens.forEach((pct, i) => {
+        lista.appendChild(criarFase(CORES[i], fases[i][0], pct, fases[i][1], kz(total * pct / 100)));
+      });
+
+      nota.textContent = "Este é o preço mínimo de referência. O valor final será apresentado no orçamento escrito.";
+    }
+
+    const mensagem = "Olá Marcos, visitei a página de pagamento por etapas e gostaria de receber um orçamento para: " + nome + ".";
+    pedir.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem);
+  }
+
+  seletor.addEventListener("change", mostrar);
+  mostrar();
+})();
+</script>
+
+</body>
+</html>
